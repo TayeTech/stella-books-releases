@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stella Books — install</title>
+<meta name="description" content="Install Stella Books, bookkeeping with an AI accountant. Experimental tester preview.">
+<style>
+  :root { --ink:#0f1b2d; --muted:#4a5568; --mint:#0f9d76; --bg:#f7f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+  .lede { color: var(--muted); margin-top: 0; }
+  .note { background:#fff7e6; border:1px solid #f0c36d; border-radius:10px; padding:12px 16px; }
+  .card { background:#fff; border:1px solid #e3e8ee; border-radius:12px; padding:16px 20px; margin:12px 0; }
+  pre { background:#0f1b2d; color:#e8f5ef; padding:12px 14px; border-radius:8px; overflow-x:auto; margin:.5rem 0; }
+  code { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92rem; }
+  button { font:inherit; font-size:.85rem; padding:4px 10px; border-radius:6px; border:1px solid var(--mint); background:#fff; color:#0b6b51; cursor:pointer; }
+  button:focus-visible, a:focus-visible { outline:3px solid var(--mint); outline-offset:2px; }
+  a { color:#0b6b51; }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stella Books</h1>
+  <p class="lede">Bookkeeping with an AI accountant, Stella. Runs on your own computer.</p>
+  <p class="note"><strong>Experimental tester preview.</strong> Use it alongside your current books, not in place of them.</p>
+
+  <h2>Easiest: ask an AI assistant</h2>
+  <div class="card">
+    <p>Paste this into Claude Code, Claude Desktop, Codex or another assistant that can run commands:</p>
+    <pre><code id="ask">Please install Stella Books on this computer. Follow the steps at https://stellabooks.app/INSTALL.md under "Steps for the AI assistant". Tell me when it's done, or what went wrong.</code></pre>
+    <button type="button" data-copy="ask">Copy</button>
+  </div>
+
+  <h2>Or paste one command</h2>
+  <div class="card">
+    <p><strong>Windows:</strong> open <em>PowerShell</em> from the Start menu and paste:</p>
+    <pre><code id="win">irm https://stellabooks.app/install.ps1 | iex</code></pre>
+    <button type="button" data-copy="win">Copy</button>
+  </div>
+  <div class="card">
+    <p><strong>Mac (M1 or later) and Linux:</strong> open <em>Terminal</em> and paste:</p>
+    <pre><code id="mac">curl -fsSL https://stellabooks.app/install.sh | sh</code></pre>
+    <button type="button" data-copy="mac">Copy</button>
+  </div>
+  <p>The command downloads the newest release, checks its checksum, installs it for you only (no administrator password), adds a shortcut and starts it. Run it again later to upgrade; your books stay in a separate folder.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>The app isn't code-signed yet. Windows may say "Windows protected your PC": choose <strong>More info → Run anyway</strong>. On a Mac with macOS 15 or later, use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</li>
+    <li>To use Stella, choose <strong>Stella's AI model…</strong> in the app's small window: a model on your computer, or your own key from an AI provider.</li>
+    <li>Prefer to download by hand? The <a href="https://github.com/TayeTech/stella-books-releases/releases">releases page</a> has every build and its checksums. Full instructions: <a href="INSTALL.md">INSTALL.md</a>.</li>
+  </ul>
+
+  <footer>© 2026 Stella Books</footer>
+</main>
+<script>
+  document.querySelectorAll('button[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
