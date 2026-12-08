@@ -8,24 +8,27 @@
 <meta property="og:title" content="Stella Books: your bookkeeping, drafted by Stella and approved by you">
 <meta property="og:description" content="An AI accountant that runs on your own computer. Free in early access.">
 <meta property="og:url" content="https://stellabooks.app/">
-<meta name="theme-color" content="#14231C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314231C'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23EFF3EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F1C2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #EFF3EE;
-    --sheet: #FBFCFA;
-    --ink: #14231C;
-    --ink-2: #4A5B52;
-    --rule: #CBD8CE;
-    --stamp: #2546C9;
-    --out: #A23B2C;
-    --in: #1C6B47;
-    --wash: #E3ECE2;
-    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --text: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --paper: #F7FAFC;      /* Cloud */
+    --sheet: #FFFFFF;
+    --ink: #0F1C2E;        /* Midnight */
+    --steel: #243B55;      /* Steel */
+    --ink-2: #3C4E66;
+    --rule: #DCE3E1;
+    --mint: #2EF2C9;       /* Mint: reserved for Stella */
+    --mint-dark: #08765F;  /* Mint as text on light */
+    --stamp: #4250C2;      /* Lavender, dark for contrast */
+    --out: #B3263E;
+    --in: #08765F;
+    --wash: #E6FBF6;       /* Stella's suggestions: a mint tint */
+    --display: "Outfit", "Inter", system-ui, sans-serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -37,7 +40,7 @@
   .num { font-variant-numeric: tabular-nums; }
 
   /* Ledger paper: faint horizontal rules, like a columnar pad */
-  .ruled { background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(20,35,28,.06) 31px 32px); }
+  .ruled { background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(15,28,46,.05) 31px 32px); }
 
   /* Nav */
   .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
@@ -46,22 +49,22 @@
   .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .95rem; }
   .nav-links a:hover { color: var(--ink); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem/1 var(--text); padding: 14px 22px; border-radius: 10px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }
-  .btn:hover { background: #22382D; border-color: #22382D; }
+  .btn:hover { background: var(--steel); border-color: var(--steel); }
   .btn.ghost { background: transparent; color: var(--ink); }
-  .btn.ghost:hover { background: var(--wash); }
+  .btn.ghost:hover { background: #E9EEF3; }
   .btn.small { padding: 10px 16px; font-size: .92rem; }
   .nav-links .btn { color: var(--paper); }
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1fr 1.12fr; gap: 56px; align-items: start; padding: 20px 0 80px; }
   .hero > div:first-child { padding-top: 36px; }
-  h1 { font: 800 clamp(2.4rem, 4.3vw, 3.7rem)/1.03 var(--display); letter-spacing: -.035em; margin: 0 0 22px; font-variation-settings: "opsz" 96; }
+  h1 { font: 800 clamp(2.4rem, 4.3vw, 3.7rem)/1.03 var(--display); letter-spacing: -.035em; margin: 0 0 22px; }
   .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 40ch; margin: 0 0 30px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .fine { color: var(--ink-2); font-size: .92rem; margin: 18px 0 0; }
 
   /* Demo ledger */
-  .ledger { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(20,35,28,.45); overflow: hidden; }
+  .ledger { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(15,28,46,.45); overflow: hidden; }
   .ledger-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
   .ledger-head h2 { font: 700 1.02rem/1.2 var(--display); margin: 0; }
   .ledger-head p { margin: 2px 0 0; font-size: .84rem; color: var(--ink-2); }
@@ -73,17 +76,17 @@
   .amt { font-weight: 700; text-align: right; }
   .amt.out { color: var(--out); }
   .amt.in { color: var(--in); }
-  .suggest { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: var(--wash); border-radius: 10px; padding: 8px 12px; }
+  .suggest { border-left: 3px solid var(--mint); grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: var(--wash); border-radius: 10px; padding: 8px 12px; }
   .suggest .what { font-weight: 600; font-size: .93rem; }
   .suggest .why { font-size: .86rem; color: var(--ink-2); margin-top: 2px; }
   .approve { flex: none; font: 600 .86rem/1 var(--text); padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--stamp); background: var(--sheet); color: var(--stamp); cursor: pointer; }
   .approve:hover:not(:disabled) { background: var(--stamp); color: #fff; }
   .approve:disabled { opacity: .45; cursor: default; }
-  .row.unsure .suggest { background: #F6EFE0; }
+  .row.unsure .suggest { background: #FFF8DB; border-left-color: #FFE066; }
   .unsure-actions { display: flex; gap: 6px; flex: none; }
   .row.done .suggest { opacity: .55; }
   .row.done .approve, .row.done .unsure-actions { visibility: hidden; }
-  .stamp { position: absolute; right: 22px; bottom: 16px; font: 800 .95rem/1 var(--display); color: var(--stamp); border: 2.5px solid var(--stamp); border-radius: 6px; padding: 6px 10px; transform: rotate(-8deg); opacity: 0; pointer-events: none; background: rgba(251,252,250,.85); }
+  .stamp { position: absolute; right: 22px; bottom: 16px; font: 800 .95rem/1 var(--display); color: var(--stamp); border: 2.5px solid var(--stamp); border-radius: 6px; padding: 6px 10px; transform: rotate(-8deg); opacity: 0; pointer-events: none; background: rgba(255,255,255,.88); }
   .row.done .stamp { animation: stamp .32s cubic-bezier(.2,1.6,.4,1) forwards; }
   @keyframes stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.9); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
   .totals { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); background: var(--paper); }
@@ -106,16 +109,16 @@
 
   /* Install */
   .install { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
-  .tabs { display: flex; gap: 4px; background: var(--wash); padding: 4px; border-radius: 12px; width: fit-content; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; background: #E9EEF3; padding: 4px; border-radius: 12px; width: fit-content; margin-bottom: 14px; flex-wrap: wrap; }
   .tab { font: 600 .92rem/1 var(--text); padding: 10px 14px; border-radius: 9px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
-  .tab[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgba(20,35,28,.15); }
-  .panel { background: var(--ink); color: #E6EFE8; border-radius: 16px; padding: 22px; }
-  .panel p { margin: 0 0 12px; color: #BFD0C5; font-size: .95rem; }
+  .tab[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgba(15,28,46,.15); }
+  .panel { background: var(--ink); color: #E8EEF5; border-radius: 16px; padding: 22px; }
+  .panel p { margin: 0 0 12px; color: #B8C4D4; font-size: .95rem; }
   .panel strong { color: #fff; }
-  .cmd { display: flex; gap: 12px; align-items: flex-start; background: #0B1712; border-radius: 10px; padding: 14px 14px 14px 16px; }
-  .cmd code { flex: 1; font: 500 .93rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #E6EFE8; white-space: pre-wrap; word-break: break-word; }
-  .copy { flex: none; font: 600 .85rem/1 var(--text); padding: 9px 12px; border-radius: 8px; border: 1px solid #44604F; background: transparent; color: #E6EFE8; cursor: pointer; }
-  .copy:hover { background: #22382D; }
+  .cmd { display: flex; gap: 12px; align-items: flex-start; background: #08121F; border-left: 3px solid var(--mint); border-radius: 10px; padding: 14px 14px 14px 16px; }
+  .cmd code { flex: 1; font: 500 .93rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #E8EEF5; white-space: pre-wrap; word-break: break-word; }
+  .copy { flex: none; font: 600 .85rem/1 var(--text); padding: 9px 12px; border-radius: 8px; border: 1px solid #3C4E66; background: transparent; color: #E8EEF5; cursor: pointer; }
+  .copy:hover { background: var(--steel); }
   .steps { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); color: var(--ink-2); }
   .steps li::before { content: counter(s); font: 700 1rem/1.6 var(--display); color: var(--ink); }
@@ -184,7 +187,7 @@
 <body>
 <header class="wrap nav">
   <a class="brand" href="#top" aria-label="Stella Books home">
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14231C"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#EFF3EE"/></svg>
+    <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F1C2E"/><g transform="translate(16 16) rotate(-45 16 16)" fill="none" stroke="#2EF2C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 0 V20 Q2 30 12 30 H32"/></g></svg>
     Stella Books
   </a>
   <nav class="nav-links" aria-label="Main">
