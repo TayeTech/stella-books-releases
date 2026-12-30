@@ -37,12 +37,22 @@ The command:
 - installs it for you only, with no administrator password;
 - adds Stella Books to your Start menu or menu, and starts it.
 
-Run the same command again later to upgrade. Your books are kept in a
-separate folder and are never touched by the installer.
+Your books are kept in a separate folder and are never touched by the installer.
+
+## Update
+
+In the small window, click **Back up now**, then **Check for updates**. Stella
+Books closes, downloads the new version and opens again by itself. That can take
+a few minutes, so please don't open it in the meantime. On Windows a small
+window shows what is going on, and if the update can't be done, the version you
+had opens again and a message says why.
+
+Running the command above again also updates it. Click **Quit** in the small
+window first.
 
 ## The first start
 
-- A small control window opens, then the app. Sign up. The first start takes about half a minute.
+- A small window says that Stella Books is starting, then the app opens. Sign up. The first start takes about half a minute.
 - **Windows** may say "Windows protected your PC" because the app isn't code-signed yet. Choose **More info**, then **Run anyway**. If **Smart App Control** blocks it, it can't run on that PC until the app is signed. Don't turn Smart App Control off for it.
 - **Mac** may say the developer can't be verified (the app isn't notarized yet). On macOS 15 and later, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On older macOS, right-click the app, choose **Open**, then **Open** again. Mac builds run on Apple Silicon (M1 or later) only for now.
 - To use Stella, the AI agent, click **Stella's AI model…** in the small window. Pick a model on your computer (Ollama) or a provider with your own key.

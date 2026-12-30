@@ -32,7 +32,9 @@ data="${STELLA_DATA_DIR:-$data}"
 # An open copy holds its files; replacing them under it would break it.
 if [ -f "$data/running.json" ]; then
     pid=$(sed -n 's/.*"pid": *\([0-9][0-9]*\).*/\1/p' "$data/running.json")
-    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    # The mark stays when the computer is shut down with the app open, and its number may be another program's by now.
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null &&
+            { ! command -v ps >/dev/null || ps -p "$pid" -o args= 2>/dev/null | grep -q "Stella Books"; }; then
         echo "Stella Books is open. Click Quit in its small window, then run this again." >&2
         exit 1
     fi
