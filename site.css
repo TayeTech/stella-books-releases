@@ -1,0 +1,155 @@
+/* stellabooks.app. Colours and type are the brand's (branding/BRAND_GUIDELINES.md); paper, pencils and the condensed face are those of the
+   app's own pages for accounting firms (src/index.css). Mint always means Stella. */
+@font-face { font-family: "Outfit"; src: url("fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Plex Condensed"; src: url("fonts/plex-condensed-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Condensed"; src: url("fonts/plex-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --midnight: #0F1C2E; --steel: #243B55; --soft: #3C4E66; --cloud: #F7FAFC; --desk-line: #2A3C54;
+  --mint: #2EF2C9; --mint-ink: #08765F; --mint-wash: #DFF9F2;
+  --rule: #DCE3E1; --felt: #EAF0EE;
+  --done: #1E7A57; --pencil: #B3263E; --marker: #FFE066; --lavender: #4250C2;
+  --display: "Outfit", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper-type: "Plex Condensed", "Arial Narrow", "Inter", sans-serif;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cloud); color: var(--midnight); font: 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+svg { display: block; }
+b { font-weight: 650; }
+a { color: var(--lavender); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; border-radius: 4px; }
+section { scroll-margin-top: 12px; }
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+
+h2 { font: 700 clamp(1.95rem, 3.5vw, 2.9rem)/1.07 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.intro { color: var(--soft); font-size: 1.06rem; margin-top: 16px; max-width: 58ch; }
+.fine { color: var(--soft); font-size: .93rem; line-height: 1.55; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 10px; background: var(--midnight); color: #fff; font: 600 1rem/1.2 var(--text);
+  text-decoration: none; border: 2px solid var(--midnight); transition: background .15s, border-color .15s; text-align: center; }
+.btn:hover { background: var(--steel); border-color: var(--steel); }
+.btn.small { min-height: 42px; padding: 0 16px; font-size: .94rem; }
+.btn.quiet { background: transparent; color: var(--midnight); border-color: #B9C5D1; }
+.btn.quiet:hover { background: #E6ECF1; border-color: #B9C5D1; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --- top ------------------------------------------------------------------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1.24rem/1 var(--display); letter-spacing: -.03em; color: var(--midnight); text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 28px; }
+.top nav a:not(.btn) { color: var(--soft); text-decoration: none; font-weight: 500; font-size: .97rem; padding: 6px 0; }
+.top nav a:not(.btn):hover { color: var(--midnight); text-decoration: underline; }
+
+/* --- hero: the desk begins at the right and grows into the whole width below --- */
+.hero { overflow: clip; }
+.hero-in { width: min(1240px, 100% - 48px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; }
+.hero-say { padding: clamp(36px, 6vw, 84px) 0 72px; }
+h1 { font: 700 clamp(2.7rem, 5.1vw, 4.5rem)/1 var(--display); letter-spacing: -.042em; text-wrap: balance; }
+.lede { font-size: 1.16rem; line-height: 1.58; color: var(--soft); margin: 26px 0 30px; max-width: 46ch; }
+.hero .fine { margin-top: 20px; max-width: 44ch; }
+.hero-desk { position: relative; min-height: 600px; }
+.hero-desk::before { content: ""; position: absolute; inset: 0 -60vw 0 0; background: var(--midnight); border-top-left-radius: 32px; }
+
+/* --- what to ask ------------------------------------------------------------ */
+.ask { padding: 112px 0 104px; }
+.switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 13px; background: #E3EAEF; margin: 26px 0 8px; }
+.switch button { font: 600 .97rem/1.2 var(--text); color: var(--soft); padding: 12px 18px; border-radius: 10px; }
+.switch button[aria-selected="true"] { background: #fff; color: var(--midnight); box-shadow: 0 1px 2px rgba(15, 28, 46, .16); }
+.says > div { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 8px 56px; padding: 26px 0; border-top: 1px solid #D3DCE2; }
+.says > div:first-child { border-top: 0; }
+.says dt { font: 600 clamp(1.28rem, 2vw, 1.62rem)/1.25 var(--display); letter-spacing: -.018em; text-wrap: balance; }
+.says dd { color: var(--soft); padding-top: 4px; }
+.says dd a { font-weight: 600; white-space: nowrap; }
+.says.one > div { grid-template-columns: 1fr; padding: 20px 0; }
+.own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; }
+.feed { position: sticky; top: 24px; margin-top: 18px; }
+
+/* --- where the data is ------------------------------------------------------- */
+.data { background: var(--felt); padding: 104px 0; }
+
+/* --- never, and tested --------------------------------------------------------- */
+.trust { padding: 108px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+.nevers, .tested { margin-top: 30px; }
+.nevers > div { padding: 18px 0; border-top: 1px solid #D3DCE2; }
+.nevers dt { font: 600 1.2rem/1.3 var(--display); letter-spacing: -.01em; }
+.nevers dd { color: var(--soft); margin-top: 4px; }
+.tested li { color: var(--soft); padding: 18px 0; border-top: 1px solid #D3DCE2; }
+.tested b { display: block; font: 600 1.2rem/1.3 var(--display); letter-spacing: -.01em; color: var(--midnight); margin-bottom: 4px; }
+
+/* --- install ------------------------------------------------------------------ */
+.install { background: #fff; border-block: 1px solid var(--rule); padding: 104px 0; }
+.install-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+.on-phone { display: none; margin-top: 18px; padding: 14px 16px; background: var(--felt); border-radius: 12px; }
+.steps { margin-top: 28px; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--rule); color: var(--soft); }
+.steps li::before { content: counter(step); position: absolute; left: 0; font: 700 1.1rem/1.6 var(--display); color: var(--midnight); }
+.steps b { color: var(--midnight); }
+.install .switch { margin: 6px 0 14px; }
+.line { background: var(--midnight); color: #B8C4D4; border-radius: 16px; padding: 24px; font-size: .97rem; }
+.line b { color: #fff; }
+.line p + .cmd, .cmd + p { margin-top: 14px; }
+.cmd { display: flex; align-items: flex-start; gap: 14px; background: #08121F; border: 1px solid var(--desk-line); border-radius: 10px; padding: 14px; }
+.cmd code { flex: 1; min-width: 0; font: 500 .93rem/1.6 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: #E8EEF5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd button { flex: none; font: 600 .88rem/1 var(--text); color: #E8EEF5; padding: 11px 14px; border-radius: 8px; border: 1px solid #4A5D78; }
+.cmd button:hover { background: var(--steel); }
+.line :focus-visible, .last :focus-visible { outline-color: #fff; }
+.install .fine { margin-top: 18px; }
+.free { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--soft); }
+.free b { color: var(--midnight); }
+
+/* --- questions ----------------------------------------------------------------- */
+.faq { padding: 104px 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+.faq details { border-top: 1px solid #D3DCE2; }
+.faq details:last-child { border-bottom: 1px solid #D3DCE2; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; font: 600 1.16rem/1.35 var(--display); letter-spacing: -.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 1.5rem/1 var(--display); color: var(--soft); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--soft); padding: 0 40px 22px 0; max-width: 68ch; }
+
+.last { background: var(--midnight); color: #B8C4D4; padding: 88px 0; }
+.last h2 { color: #fff; }
+.last p { margin-top: 14px; font-size: 1.08rem; }
+.last .go { margin-top: 28px; }
+.last .btn { background: #fff; color: var(--midnight); border-color: #fff; }
+.last .btn:hover { background: #DDE6EE; border-color: #DDE6EE; }
+.last .btn.quiet { background: transparent; color: #fff; border-color: #4A5D78; }
+.last .btn.quiet:hover { background: var(--steel); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 30px 0 44px; color: var(--soft); font-size: .93rem; }
+footer a { margin-left: 18px; color: var(--soft); }
+
+@media (max-width: 980px) {
+  .hero-in { grid-template-columns: 1fr; gap: 0; }
+  .hero-say { padding: 28px 0 44px; }
+  .hero-desk { min-height: 0; padding: 36px 0 48px; }
+  .hero-desk::before { inset: 0 -60vw 0 -60vw; border-radius: 0; }
+  .ask, .data, .trust, .install, .faq { padding-block: 76px; }
+  .says > div { grid-template-columns: 1fr; padding: 22px 0; }
+  .own, .trust, .install-in, .faq { grid-template-columns: 1fr; gap: 44px; }
+  .faq { gap: 24px; }
+  .feed { position: static; margin-top: 0; }
+}
+@media (max-width: 720px) {
+  .top nav a:not(.btn) { display: none; }
+  .wrap, .hero-in { width: calc(100% - 36px); }
+  .on-phone { display: block; }
+  .switch { display: flex; }
+  .switch button { flex: 1 1 auto; text-align: center; padding: 12px 9px; }
+  .cmd { flex-direction: column; }
+  footer a:first-child { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
